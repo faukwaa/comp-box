@@ -12,14 +12,18 @@
 <title>阵容码盒</title>
 <style>
   :root{
-    --bg:#f2f2f7; --card:#ffffff; --ink:#1c1c1e; --sub:#6e6e73;
-    --accent:#d9a441; --accent-ink:#7a5c14; --line:rgba(60,60,67,.08);
+    /* OD 设计系统:纸感米白底 + 油墨金,近黑墨色主文字 */
+    --bg:#F4F4F1; --surface:#FFFFFF; --card:#FFFFFF;
+    --fg:#0C0C09; --ink:#1c1c1e; --muted:#6F6D66; --sub:#6F6D66;
+    --border:rgba(12,12,9,.10); --line:rgba(12,12,9,.07);
+    --gold:#A87C1B; --gold-soft:#F3EBD8;
+    --accent:#A87C1B; --accent-ink:#A87C1B;
     --red:#ff3b30; --sel-bg:#e9e9eb;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; margin:0; padding:0}
   html{height:100%}
   body{
-    background:var(--bg); color:var(--ink);
+    background:var(--bg); color:var(--fg);
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;
     font-size:16px; line-height:1.45;
     padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 100px);
@@ -29,11 +33,11 @@
   header{
     display:flex; align-items:center; gap:10px;
     padding:calc(env(safe-area-inset-top) + 10px) 16px 6px;
-    position:sticky; top:0; z-index:5; background:rgba(242,242,247,.92);
+    position:sticky; top:0; z-index:5; background:rgba(244,244,241,.90);
     -webkit-backdrop-filter:blur(18px) saturate(180%); backdrop-filter:blur(18px) saturate(180%);
   }
   header img{width:32px; height:32px; border-radius:8px}
-  h1{font-size:24px; font-weight:800; letter-spacing:-.02em}
+  h1{font-size:27px; font-weight:800; letter-spacing:-.025em; line-height:1.15}
   #count{color:var(--sub); font-size:12px; font-weight:500; margin-left:-2px}
   #header-right{margin-left:auto; display:flex; align-items:center; gap:6px}
   .text-btn{
@@ -55,19 +59,19 @@
   .search-wrap{position:relative; margin:8px 16px 0}
   #search{
     display:block; width:100%; box-sizing:border-box;
-    padding:11px 42px 11px 16px; border:none; border-radius:12px;
-    background:#e4e4e9; color:var(--ink); font-size:16px; outline:none;
+    padding:11px 42px 11px 14px; border:1px solid var(--border); border-radius:13px;
+    background:var(--surface); color:var(--fg); font-size:15px; outline:none;
     -webkit-appearance:none; appearance:none;
   }
   #search-clear{
     position:absolute; right:10px; top:50%; transform:translateY(-50%);
     width:24px; height:24px; border-radius:50%; border:none; cursor:pointer;
-    background:rgba(120,120,128,.28); color:#3c3c43;
+    background:rgba(12,12,9,.08); color:var(--muted);
     font-size:11px; padding:0; display:flex; align-items:center; justify-content:center;
   }
   #search-clear[hidden]{display:none}
-  #search-clear:active{background:rgba(120,120,128,.5)}
-  #search::placeholder{color:#98989f}
+  #search-clear:active{background:rgba(12,12,9,.16)}
+  #search::placeholder{color:#A5A29A}
   .chips{display:flex; gap:8px; padding:10px 16px 2px; overflow-x:auto; scrollbar-width:none}
   .chips[hidden]{display:none}
   .chips::-webkit-scrollbar{display:none}
@@ -83,18 +87,17 @@
   .tag-toggle .tag-arrow{font-size:10px; transition:transform .18s}
   .tag-toggle.open .tag-arrow{transform:rotate(180deg)}
   .chip{
-    border:none; border-radius:999px; padding:7px 14px; font-size:13px; font-weight:600;
-    background:#e4e4e9; color:var(--sub); white-space:nowrap; cursor:pointer; flex-shrink:0;
+    border:1px solid var(--border); border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:500;
+    background:var(--surface); color:var(--muted); white-space:nowrap; cursor:pointer; flex-shrink:0;
     transition:background .15s, color .15s;
   }
-  .chip.on{background:var(--ink); color:#fff}
-  .chip.tag-chip{background:rgba(217,164,65,.18); color:var(--accent-ink)}
-  .chip.tag-chip.on{background:var(--ink); color:#fff}
+  .chip.on{background:var(--fg); border-color:var(--fg); color:#fff; font-weight:500}
+  .chip.tag-chip{background:var(--surface); color:var(--muted)}
+  .chip.tag-chip.on{background:var(--fg); border-color:var(--fg); color:#fff}
   /* ---------- 列表 ---------- */
   #list{list-style:none; margin:10px 0 0; padding:0 16px}
   .item{
-    background:var(--card); border-radius:14px; margin-bottom:8px;
-    box-shadow:0 1px 2px rgba(0,0,0,.03);
+    background:var(--surface); border:1px solid var(--border); border-radius:15px; margin-bottom:9px;
     position:relative; overflow:hidden;
   }
   /* 左滑露出的操作(编辑/删除,在内容下层,右缘) */
@@ -113,7 +116,7 @@
   .swipe-edit{background:#767680}
   .swipe-content{
     position:relative; display:flex; align-items:center; gap:12px;
-    background:var(--card); touch-action:pan-y;
+    background:var(--surface); padding:13px 14px; touch-action:pan-y;
     transition:transform .22s cubic-bezier(.16,1,.3,1);
     will-change:transform;
   }
@@ -121,46 +124,64 @@
   .item.dragging .swipe-content{transition:none}
   .check{
     width:24px; height:24px; border-radius:50%; flex-shrink:0;
-    border:1.5px solid #c7c7cc; margin-left:14px;
+    border:1.5px solid #c7c7cc; margin-right:2px;
     display:none; align-items:center; justify-content:center;
     transition:background .15s, border-color .15s;
   }
   body.select-mode .check{display:flex}
-  body.select-mode .swipe-content{padding-right:6px}
-  .item.sel .check{background:var(--ink); border-color:var(--ink); color:#fff}
+  .item.sel .check{background:#1c1c1e; border-color:#1c1c1e; color:#fff}
   .item.sel{background:#ececf0}
   .check svg{display:none}
   .item.sel .check svg{display:block}
-  .item-content{flex:1; min-width:0; padding:12px 10px 12px 14px; cursor:pointer; display:flex; align-items:center; gap:6px}
+  .item-content{flex:1; min-width:0; padding:0; cursor:pointer; display:flex; align-items:flex-start; gap:9px}
+  .ord{
+    flex-shrink:0; font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums;
+    padding-top:3px; min-width:15px; letter-spacing:-.02em;
+  }
   .ic-main{flex:1; min-width:0}
   /* 收藏星标(常驻,点星=收藏;其它区域=复制) */
   .fav-btn{
-    flex-shrink:0; width:40px; height:40px; border:none; background:none; cursor:pointer;
-    font-size:20px; line-height:1; color:#c7c7cc; padding:0; border-radius:11px;
+    flex-shrink:0; width:32px; height:32px; margin:-3px -4px 0 0; border:none; background:none; cursor:pointer;
+    font-size:17px; line-height:1; color:#C9C6BD; padding:0; border-radius:9px;
     display:flex; align-items:center; justify-content:center;
   }
   .fav-btn:active{background:var(--sel-bg)}
-  .fav-btn.on{color:#f4c550; text-shadow:0 1px 2px rgba(200,150,20,.35)}
-  .fav-star{color:#f4c550; font-size:13px; margin-right:2px}
+  .fav-btn.on{color:var(--gold)}
+  .fav-star{color:var(--gold); font-size:13px; margin-right:2px}
   /* 删除行淡出动画(确认后执行) */
   @keyframes removeItem{from{opacity:1} 60%{opacity:0} to{opacity:0; transform:translateX(-20px)}}
   li.item.removing{animation:removeItem .26s ease forwards; pointer-events:none}
   .item-row{display:flex; align-items:center; gap:8px; min-width:0}
-  .item-name{font-size:16px; font-weight:650; letter-spacing:-.01em; word-break:break-all}
+  .item-name{font-size:15px; font-weight:650; line-height:1.35; letter-spacing:-.012em; word-break:break-all}
   .tag{
-    flex-shrink:0; font-size:11px; font-weight:600; color:var(--accent-ink);
-    background:rgba(217,164,65,.16); border-radius:6px; padding:2px 7px; cursor:pointer;
+    flex-shrink:0; font-size:11px; font-weight:500; color:var(--muted);
+    background:#F1F0EC; border-radius:5px; padding:2.5px 7px; cursor:pointer; letter-spacing:.01em;
     max-width:96px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   }
   /* 赛季徽章置顶一行 / 用户标签在名字下一行 */
   .item-season-row{display:flex; margin-bottom:5px}
-  .item-season-row .tag.season{max-width:100%; color:#fff; background:#3a3a3c}
+  .item-season-row .tag.season{max-width:100%; color:var(--gold); background:var(--gold-soft); font-weight:500}
   .item-tag-row{display:flex; margin-top:5px}
   .item-code{
     font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:12px; color:var(--sub);
-    margin-top:5px; letter-spacing:-.02em; word-break:break-all;
-    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    margin-top:9px; letter-spacing:-.03em; word-break:break-all;
+    display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;
   }
+  /* ---------- 运营思路展开 ---------- */
+  .g-toggle{
+    margin-top:9px; background:none; border:0; padding:3px 0; font:inherit;
+    font-size:12.5px; color:var(--gold); display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+  }
+  .g-toggle .arw{font-size:10px; transition:transform .18s; opacity:.75}
+  .g-toggle[aria-expanded=true] .arw{transform:rotate(90deg)}
+  .g-body{margin-top:10px; padding-top:11px; border-top:1px solid var(--line)}
+  .g-body[hidden]{display:none}
+  .g-body dl{
+    margin:0; display:grid; grid-template-columns:auto 1fr; gap:7px 11px;
+    font-size:13px; line-height:1.68; text-align:left;
+  }
+  .g-body dt{color:var(--muted); white-space:nowrap; font-size:12px; padding-top:2px}
+  .g-body dd{margin:0; color:#252420}
   .empty{text-align:center; color:var(--sub); padding:70px 24px; font-size:15px; line-height:1.8}
   .big{font-size:46px; margin-bottom:12px}
   .big img.empty-badge{
@@ -196,9 +217,9 @@
     position:fixed; left:50%; transform:translateX(-50%);
     bottom:calc(env(safe-area-inset-bottom) + 14px); z-index:5;
     width:calc(100% - 32px); max-width:608px;
-    background:var(--ink); color:#fff; border:none; border-radius:999px;
-    padding:16px; font-size:17px; font-weight:600; cursor:pointer;
-    box-shadow:0 8px 24px rgba(0,0,0,.2);
+    background:var(--fg); color:#fff; border:none; border-radius:14px;
+    padding:15px; font-size:15px; font-weight:500; letter-spacing:-.01em; cursor:pointer;
+    box-shadow:0 8px 24px rgba(12,12,9,.16);
   }
   #fab:active{transform:translateX(-50%) scale(.985)}
   body.select-mode #fab{display:none}
@@ -252,7 +273,7 @@
     font-size:14px; font-weight:600; cursor:pointer;
   }
   .paste-btn:active{background:#e5e5ea}
-  input:focus, textarea:focus{background:#ececf1; box-shadow:0 0 0 3px rgba(28,28,30,.15)}
+  textarea:focus, input[type=text]:focus{background:#ececf1; box-shadow:0 0 0 3px rgba(28,28,30,.15)}
   .btn-row{display:flex; gap:10px; margin-top:18px}
   .btn{
     flex:1; padding:15px; border:none; border-radius:14px; font-size:17px;
@@ -298,29 +319,35 @@
   /* ---------- 暗色模式(跟随系统) ---------- */
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#000000; --card:#1c1c1e; --ink:#f2f2f7; --sub:#98989f;
-      --accent-ink:#e8c06a; --line:rgba(255,255,255,.12);
+      --bg:#000000; --surface:#1c1c1e; --card:#1c1c1e;
+      --fg:#f2f2f7; --ink:#f2f2f7; --muted:#98989f; --sub:#98989f;
+      --border:rgba(255,255,255,.10); --line:rgba(255,255,255,.12);
+      --gold:#D6B062; --gold-soft:rgba(168,124,27,.20);
+      --accent:#D6B062; --accent-ink:#D6B062;
       --red:#ff453a; --sel-bg:#2c2c2e;
     }
-    header{background:rgba(16,16,18,.82)}
+    header{background:rgba(13,13,12,.82)}
     #search, .chip{background:#2c2c2e}
     #search::placeholder{color:#6e6e73}
     #search-clear{background:rgba(120,120,128,.4); color:#fff}
     /* 反相主按钮:白底黑字 */
     .chip.on, .chip.tag-chip.on, #fab, .btn.primary{background:#fff; color:#000}
+    #fab{box-shadow:0 8px 24px rgba(0,0,0,.5)}
     .check{border-color:#48484a}
     .item.sel{background:#2c2c2e}
-    .item.sel .check{color:#000}
-    .item{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+    .item.sel .check{background:#f2f2f7; border-color:#f2f2f7; color:#000}
+    .item{border-color:var(--border)}
     .fav-btn{color:#636366}
+    .tag{background:#2c2c2e; color:var(--muted)}
+    .g-body dd{color:#E6E4DE}
     .grab{background:#48484a}
     textarea, input[type=text], .paste-btn, .btn.ghost, .btn.danger-outline, #confirm-sheet .confirm-card{background:#2c2c2e}
     .paste-btn:active, .btn.ghost:active{background:#3a3a3c}
     .btn.danger-outline:active{background:rgba(255,69,58,.28)}
-    input:focus, textarea:focus{background:#3a3a3c; box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+    textarea:focus, input[type=text]:focus{background:#3a3a3c; box-shadow:0 0 0 3px rgba(255,255,255,.18)}
     .swipe-edit{background:#636366}
     #select-bar{background:rgba(44,44,46,.94); border:1px solid rgba(255,255,255,.12)}
-    .tag.season{background:#48484a}
+    .tag.season{background:rgba(168,124,27,.20); color:var(--gold)}
   }
 </style>
 </head>
@@ -461,6 +488,13 @@ function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&a
 var CHECK_SVG='<svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5L5.5 10.5L11.5 3.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function tagHtml(t){ return t? '<span class="tag">'+esc(t)+'</span>' : ''; }
 function seasonHtml(s){ return s? '<span class="tag season">'+esc(s)+'</span>' : ''; }
+function guideHtml(g){
+  return '<dl>'+String(g).split(/\n+/).map(function(line){
+    var m=line.match(/^【([^】]+)】\s*(.*)$/);
+    if(m) return '<dt>'+esc(m[1])+'</dt><dd>'+esc(m[2])+'</dd>';
+    return line.trim()? '<dt></dt><dd>'+esc(line)+'</dd>' : '';
+  }).join('')+'</dl>';
+}
 function refreshSeasonChips(){
   var seasons=[], seen={};
   list.forEach(function(it){ var s=it.season||DEFAULT_SEASON; if(!seen[s]){ seen[s]=1; seasons.push(s); } });
@@ -528,18 +562,23 @@ function render(){
   refreshSeasonChips();
   refreshTagChips();
   var ul=document.getElementById("list");
-  ul.innerHTML=rows.map(function(it){
+  ul.innerHTML=rows.map(function(it,i){
     var sel=selected[it.id]?true:false;
+    var ord=(i+1<10?"0":"")+(i+1);
     return '<li class="item'+(sel?" sel":"")+'" data-id="'+it.id+'">'+
       '<div class="swipe-bg"><button class="swipe-edit" type="button">编辑</button><button class="swipe-del" type="button">删除</button></div>'+
       '<div class="swipe-content">'+
         '<span class="check">'+CHECK_SVG+'</span>'+
         '<div class="item-content">'+
+          '<span class="ord">'+ord+'</span>'+
           '<div class="ic-main">'+
             (it.season? '<div class="item-season-row">'+seasonHtml(it.season)+'</div>' : '')+
             '<div class="item-row">'+(it.fav?'<span class="fav-star">★</span>':'')+'<span class="item-name">'+esc(it.name)+'</span></div>'+
             (it.tag? '<div class="item-tag-row">'+tagHtml(it.tag)+'</div>' : '')+
             '<div class="item-code">'+esc(it.code)+'</div>'+
+            (it.guide&&String(it.guide).trim()?
+              '<button type="button" class="g-toggle" aria-expanded="false"><span>运营思路</span><span class="arw">›</span></button>'+
+              '<div class="g-body" hidden>'+guideHtml(it.guide)+'</div>' : '')+
           '</div>'+
           '<button type="button" class="fav-btn'+(it.fav?' on':'')+'" data-fav="'+it.id+'">'+(it.fav?'★':'☆')+'</button>'+
         '</div>'+
@@ -844,6 +883,14 @@ document.getElementById("list").addEventListener("click",function(ev){
   var favBtn=ev.target.closest(".fav-btn");
   if(favBtn){ toggleFav(id); return; }         // 常态:点星=收藏/取消(不影响复制)
   if(li.classList.contains("open")){ closeSwipes(); return; } // 点已滑开的行:先收回,不复制
+  var gBtn=ev.target.closest(".g-toggle");
+  if(gBtn){                                     // 展开/收起运营思路
+    var expanded=gBtn.getAttribute("aria-expanded")==="true";
+    gBtn.setAttribute("aria-expanded", expanded? "false":"true");
+    if(gBtn.nextElementSibling) gBtn.nextElementSibling.hidden=expanded;
+    return;
+  }
+  if(ev.target.closest(".g-body")) return;      // 阅读运营思路时不触发复制
   // 点卡片上的徽章直接筛选(点中=筛该值,再点=取消)
   var tagEl=ev.target.closest(".tag:not(.season)");
   if(tagEl){
