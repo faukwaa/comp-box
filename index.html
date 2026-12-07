@@ -162,16 +162,17 @@
   .item-season-row{display:flex; margin-bottom:5px}
   .item-season-row .tag.season{max-width:100%; color:var(--gold); background:var(--gold-soft); font-weight:500}
   .item-tag-row{display:flex; margin-top:5px}
-  /* 码 + 来源按钮（独立触控区 36×36，不跟 tag 挤） */
-  .code-row{display:flex; align-items:center; gap:8px; margin-top:8px}
+  /* 码 + 来源箭头（视觉极轻：13px 淡灰；点击区靠不可见 padding 撑到 ~36px） */
+  .code-row{display:flex; align-items:baseline; gap:2px; margin-top:8px}
   .code-row .item-code{margin-top:0; flex:1; min-width:0}
   .src-btn{
-    flex-shrink:0; width:36px; height:36px; border-radius:10px;
-    display:flex; align-items:center; justify-content:center;
-    background:var(--sel-bg); color:var(--muted); text-decoration:none;
+    flex-shrink:0; display:inline-flex; align-items:center;
+    padding:9px 10px; margin:-9px -10px -9px 0;   /* 不可见点击区扩展 */
+    color:var(--faint); text-decoration:none; opacity:.62;
     -webkit-tap-highlight-color:transparent;
   }
-  .src-btn:active{opacity:.55}
+  .src-btn svg{width:12px; height:12px}
+  .src-btn:active{opacity:.3}
   .item-code{
     font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:12px; color:var(--sub);
     margin-top:9px; letter-spacing:-.03em; word-break:break-all;
